@@ -1,6 +1,8 @@
 class Robot:
     # Klassenvariable zur Ermittlung der Anzahl der insgesamt ezeugten Roboter
     count_robots = 0
+    # Standard-Energieverbrauch pro Meter (Unterklassen können das überschreiben)
+    energy_per_meter_wh = 1.0
 
     # Der Konstruktor der Klasse, der die Attribute initialisiert
     def __init__(self, name, color, battery): 
@@ -17,7 +19,7 @@ class Robot:
     
     # Magic-Method für die offizielle Repräsentation des Objekts
     def __repr__(self):
-        return f"Robot(name='{self.name}', color='{self.color}', position='{self.position}', serial_number='{self.serial_number}'"   
+        return f"Robot(name='{self.name}', color='{self.color}', position='{self.position}', serial_number='{self.serial_number}')"   
     
 
     #Methode zum Bewegen des Roboters an eine neue Position
@@ -55,26 +57,26 @@ class Battery:
         return True
     
 class ScoutBot(Robot):
-    Energy_per_meter_wh = 0.5
-    def__init__(self, name, color, Battery):
-        super().__init__(name,color,Battery)
+    energy_per_meter_wh = 0.5
+    def __init__(self, name, color, battery):
+        super().__init__(name,color,battery)
         
-   # Magic-Method für die String-Repräsentation des Objekts
+    # Magic-Method für die String-Repräsentation des Objekts
     def __str__(self):
-        return f"ScoutBot {self.name} ({self.serial_number}) ist {self.color} steht hier: {self.position} und Batterie Level{self.battery.state_of_charge  * 100:.1f}"   
+        return f"ScoutBot {self.name} ({self.serial_number}) ist {self.color} steht hier: {self.position} und Batterie Level {self.battery.state_of_charge  * 100:.1f}%"   
     
     # Magic-Method für die offizielle Repräsentation des Objekts
     def __repr__(self):
-        return f"ScoutBot(name='{self.name}', color='{self.color}', position='{self.position}', serial_number='{self.serial_number}',state_of_charge'{self.battery.state_of_charge* 100:.1f}'" 
+        return f"ScoutBot(name='{self.name}', color='{self.color}', position='{self.position}', serial_number='{self.serial_number}', state_of_charge='{self.battery.state_of_charge* 100:.1f}')" 
            # Effekt = 
     #class HeavyBot(Robot):
     #class TechBot(Robot):
     
 
-# Erstellen von Instanzen der Klasse Robot
-robot1 = Robot("ScoutBot", "Rot")
-robot2 = Robot("TechBot", "Blau")
-robot3 = Robot("HeavyBot", "Grün")
+# Erstellen von Instanzen (jeder Roboter bekommt eine eigene Batterie)
+robot1 = ScoutBot("ScoutBot", "Rot", Battery(100))
+robot2 = Robot("TechBot", "Blau", Battery(200))
+robot3 = Robot("HeavyBot", "Grün", Battery(50))
 
 robot_list = [robot1, robot2, robot3]
 
@@ -87,9 +89,9 @@ for robot in robot_list:
 
 print()
 print("Roboter werden bewegt... ")
-robot1.move("Landezone")
-robot2.move("Werkstatt")
-robot3.move("Transportboot")
+robot1.move("Landezone", 40)       # ScoutBot: 40 m * 0.5 Wh = 20 Wh
+robot2.move("Werkstatt", 30)       # 30 m * 1.0 Wh = 30 Wh
+robot3.move("Transportboot", 80)   # 80 Wh, aber Batterie hat nur 50 Wh -> zu wenig Energie
 
 print()
 # Ausgabe der Informationen der Roboter nach der Bewegung
@@ -105,7 +107,7 @@ Route = [
     ("Lager C",     (10,1)),
     ("Werkhalle B", (3,7)),
     ("Tor Nord",    (8,4)),
-    ("Lager A",     (18,11))
+    ("Lager A",     (18,11)),
     ("Lager D",     (10,8))
 ]
 #print(Route)
