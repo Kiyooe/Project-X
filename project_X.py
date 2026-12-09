@@ -16,30 +16,40 @@ class Robot:
     
     # Magic-Method für die offizielle Repräsentation des Objekts
     def __repr__(self):
-        return f"Robot(name='{self.name}', color='{self.color}', position='{self.position}', serial_number='{self.serial_number}'"   
+        return f"Robot(name='{self.name}', color='{self.color}', position='{self.position}', serial_number='{self.serial_number}')"   
     
     # Methode zum Bewegen des Roboters an eine neue Position
     def move(self, new_position):
         self.position = new_position
+
+
 class Battery:
     def __init__(self,capacity_wh:float ,state_of_charge:float = 1 ,max_discharge_rate_w:float = 50):
         self.capacity_wh = capacity_wh
         self.state_of_charge = state_of_charge
         self.max_discharge_rate_w = max_discharge_rate_w
     # Die Charge Methode Lädt die Batterie um amount_wh auf und aktualisiert den Ladestand
-    def charge(self,amout_wh:float):
-        new_Energy = self.capacity_wh * self.state_of_charge + amout_wh
-        self.state_of_charge = min(new_Energy/ self.capacity_wh,1,0)
+    def charge(self,amount_wh:float):
+        new_Energy = self.capacity_wh * self.state_of_charge + amount_wh
+        self.state_of_charge = min(new_Energy/ self.capacity_wh,1.0)
     
     def discharge(self,amount_wh:float):
-        if amount_wh < self.state_of_charge * self.capacity_wh:
+        if amount_wh > self.state_of_charge * self.capacity_wh:
             return False
         self.state_of_charge = self.state_of_charge - amount_wh/ self.capacity_wh
         return True
-    class ScoutBot(Robot):
-    class HeavyBot(Robot):
-    class TechBot(Robot):
-    
+
+
+# Unterklassen von Robot (noch leer, werden später ausgebaut)
+class ScoutBot(Robot):
+    pass
+
+class HeavyBot(Robot):
+    pass
+
+class TechBot(Robot):
+    pass
+
 
 # Erstellen von Instanzen der Klasse Robot
 robot1 = Robot("ScoutBot", "Rot")
@@ -75,7 +85,7 @@ Route = [
     ("Lager C",     (10,1)),
     ("Werkhalle B", (3,7)),
     ("Tor Nord",    (8,4)),
-    ("Lager A",     (18,11))
+    ("Lager A",     (18,11)),
     ("Lager D",     (10,8))
 ]
 #print(Route)
