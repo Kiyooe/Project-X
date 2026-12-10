@@ -1,7 +1,10 @@
 # 🗺️ Dein Fahrplan: so gehst du vor
 
-Dieser Plan ist für etwa **4–6 Wochen** bei ein paar Stunden pro Woche gedacht.
+Dieser Plan ist für etwa **5–7 Wochen** bei ein paar Stunden pro Woche gedacht.
 Lass dir Zeit, denn Verstehen ist wichtiger als Tempo.
+
+> 🦜 **Parallel dazu:** `05_lernpfad_parrot_os.md` ist dein großer Lernpfad mit Linux, Netzwerk und den Tools auf Parrot OS.
+> SecureCheck ist dort die „Python-Spur“.
 
 ---
 
@@ -81,7 +84,23 @@ Lass dir Zeit, denn Verstehen ist wichtiger als Tempo.
 
 ---
 
-## ✅ Phase 5 – Alles zusammenbauen (Woche 5)
+## ✅ Phase 5 – Modul 5: Port-Scanner (Woche 5)
+
+**Ziel:** Offene Ports auf deinem **eigenen** Rechner finden und verstehen, was ein Port-Scan ist.
+
+- [ ] `01_grundlagen.md`, Abschnitt 7 lesen (IP, Ports & TCP-Handshake)
+- [ ] Klasse `PortScanner` mit Sperre: nur `127.0.0.1` / `localhost` erlaubt
+- [ ] Einen einzelnen Port prüfen (`socket.connect_ex`)
+- [ ] Einen Bereich von Ports scannen
+- [ ] Testen mit eigenen Diensten: `python3 -m http.server 8000` und `nc -lvnp 4444`
+- [ ] Ergebnis mit `nmap -sT` vergleichen
+- [ ] 🎁 Bonus: Threads, Banner-Grabbing, `argparse`
+
+**Python-Themen:** `socket`, `try`/`except`, `time`, eventuell `concurrent.futures` und `argparse`
+
+---
+
+## ✅ Phase 6 – Alles zusammenbauen (Woche 6)
 
 - [ ] `main.py` mit einem Menü:
   ```
@@ -90,6 +109,7 @@ Lass dir Zeit, denn Verstehen ist wichtiger als Tempo.
   2) Benutzer registrieren / einloggen
   3) Text ver-/entschlüsseln
   4) Log-Datei analysieren
+  5) Ports scannen (nur localhost)
   0) Beenden
   ```
 - [ ] Fehler abfangen (`try`/`except`), z. B. wenn eine Datei fehlt
@@ -97,8 +117,9 @@ Lass dir Zeit, denn Verstehen ist wichtiger als Tempo.
 
 ---
 
-## ✅ Phase 6 – Wissen vertiefen (ab Woche 6)
+## ✅ Phase 7 – Wissen vertiefen (ab Woche 7)
 
+- [ ] Weiter mit `05_lernpfad_parrot_os.md` (dort geht es ab Phase 2 mit nmap, Web-Security & Co. weiter)
 - [ ] Account bei **TryHackMe** erstellen → Pfad *„Pre Security“* starten
 - [ ] **OverTheWire Bandit** Level 0–10 (Linux-Grundlagen)
 - [ ] Ideen aus `04_ressourcen_und_naechste_schritte.md` auswählen

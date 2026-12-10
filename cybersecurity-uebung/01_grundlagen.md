@@ -86,7 +86,39 @@ hash = sha256(salt + passwort)
 
 ---
 
-## 7. Mini-Glossar
+## 7. Netzwerk: IP, Ports & TCP-Handshake
+
+- Die **IP-Adresse** ist wie die Hausnummer eines Rechners, ein **Port** wie eine Wohnungstür dahinter (0–65535).
+- Hinter jeder offenen Tür wartet ein **Dienst** (Webserver, SSH, …).
+- **`127.0.0.1` / `localhost`** ist immer dein eigener Rechner. Perfekt zum gefahrlosen Üben.
+
+| Port | Dienst | Wofür |
+|------|--------|-------|
+| 21 | FTP | Dateiübertragung (unverschlüsselt!) |
+| 22 | SSH | Verschlüsselter Fernzugriff auf die Kommandozeile |
+| 53 | DNS | Namen in IP-Adressen übersetzen |
+| 80 | HTTP | Webseiten (unverschlüsselt) |
+| 443 | HTTPS | Webseiten (verschlüsselt) |
+| 445 | SMB | Windows-Dateifreigaben |
+| 3389 | RDP | Windows-Remotedesktop |
+
+**TCP-Handshake:** So baut TCP eine Verbindung auf:
+
+```
+Du  ── SYN ──────▶  Server     „Hallo, darf ich?“
+Du  ◀── SYN-ACK ──  Server     „Ja, Port ist offen!“
+Du  ── ACK ──────▶  Server     „Super, los geht's.“
+
+Ist der Port geschlossen, antwortet der Server stattdessen mit RST („Hier ist niemand“).
+```
+
+**Port-Scan:** An viele Türen klopfen und schauen, wo jemand antwortet.
+Angreifer machen das, um Ziele zu finden, Verteidiger, um **eigene** offene Türen zu entdecken und zu schließen.
+Scanne deshalb nur eigene Systeme oder solche, für die du eine Erlaubnis hast.
+
+---
+
+## 8. Mini-Glossar
 
 | Begriff | Kurz erklärt |
 |---------|--------------|

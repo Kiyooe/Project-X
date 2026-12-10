@@ -1,4 +1,4 @@
-# 🛠️ Aufgaben: die vier Module
+# 🛠️ Aufgaben: die fünf Module
 
 Jedes Modul hat **Pflicht-Anforderungen**, **Tipps** und einen **Bonus-Level**.
 Es gibt absichtlich keine fertigen Lösungen. Versuch es selbst! 💪
@@ -175,6 +175,73 @@ neu = chr((ord(c) - ord('A') + shift) % 26 + ord('A'))
 - Nutze `datetime`, um nur Fehlversuche **innerhalb von 60 Sekunden** zu zählen.
 - Erkenne, ob eine IP **viele verschiedene Benutzernamen** ausprobiert (Password Spraying).
 - Schreibe den Bericht zusätzlich in `data/report.txt`.
+
+---
+
+## Modul 5 – Port-Scanner 🔌
+
+**Datei:** `securecheck/port_scanner.py`
+
+> ⚠️ **Nur gegen `127.0.0.1` / `localhost` oder deine eigenen Lab-VMs scannen!**
+> Port-Scans fremder Systeme ohne Erlaubnis sind tabu. Genau deshalb baust du die Sperre in Anforderung 2 ein.
+> Vorher lesen: `01_grundlagen.md`, Abschnitt 7 (IP, Ports & TCP-Handshake).
+
+### Anforderungen
+
+1. Erstelle eine Klasse `PortScanner`.
+2. Der Konstruktor bekommt `host` und `timeout=0.5`:
+   - Lege oben in der Datei eine Liste `ERLAUBTE_ZIELE = ["127.0.0.1", "localhost"]` an
+     (später kannst du die IP deiner Metasploitable-VM ergänzen).
+   - Ist `host` **nicht** in der Liste → `raise ValueError("Ziel nicht erlaubt: ...")`.
+3. Methoden:
+   - `scan_port(port)` → `True`, wenn der Port offen ist, sonst `False`
+   - `scan_range(start, end)` → Liste aller offenen Ports im Bereich (inklusive `end`!)
+   - `service_name(port)` → Name des typischen Dienstes (z. B. `22` → `"ssh"`), sonst `"unbekannt"`
+   - `report(start, end)` → übersichtliche Ausgabe
+4. Beispiel-Ausgabe:
+   ```
+   === Port-Scan: 127.0.0.1 (Ports 1–9000) ===
+   Offen:  4444/tcp  (unbekannt)
+   Offen:  8000/tcp  (unbekannt)
+   Gescannt: 9000 Ports in 4.7 s | 2 offen
+   ```
+   (Bekannte Ports bekommen einen Namen, z. B. `22/tcp (ssh)`. Die Namen stehen in `/etc/services`.)
+
+### So testest du, ohne fremde Systeme anzufassen
+
+Öffne **selbst** Ports auf deinem Rechner, dann weißt du genau, was dein Scanner finden muss:
+
+```bash
+python3 -m http.server 8000     # Terminal 1: Webserver auf Port 8000
+nc -lvnp 4444                   # Terminal 2: netcat lauscht auf Port 4444
+```
+
+### Tipps
+
+```python
+import socket
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+    s.settimeout(0.5)
+    ergebnis = s.connect_ex(("127.0.0.1", 8000))   # 0 bedeutet: Port ist offen
+```
+
+- `socket.getservbyport(port)` liefert den Dienstnamen. Bei unbekannten Ports wirft es einen `OSError` → `try/except`!
+- Zeit messen: `import time` und `time.perf_counter()` vor und nach dem Scan.
+- Dein Scanner macht einen **TCP-Connect-Scan**, das Gleiche wie `nmap -sT`.
+
+### Selbst-Check
+
+- Vergleiche dein Ergebnis mit `nmap -sT -p 1-9000 127.0.0.1`. Findet ihr die gleichen Ports?
+- Warum ist dein Scanner (ohne Bonus) so viel langsamer als nmap?
+- Lass **Wireshark** auf dem Interface `lo` mitlaufen: Wie sieht ein offener Port aus, wie ein geschlossener? (Stichwort: `SYN`, `SYN-ACK`, `RST`)
+
+### 🎁 Bonus
+
+- **Schneller scannen** mit `concurrent.futures.ThreadPoolExecutor`. Wie viel Zeit sparst du?
+- **Banner-Grabbing:** Nach dem Verbinden mit `s.recv(1024)` lesen, ob der Dienst etwas über sich verrät.
+- **Kommandozeile** mit `argparse`: `python port_scanner.py 127.0.0.1 -p 1-1024`
+- Ergebnis zusätzlich in `data/scan_report.txt` speichern.
 
 ---
 
